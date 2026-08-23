@@ -1,0 +1,26 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+.git
+
+# Virtual environments
+.venv
+
+# Configuration
+.env
+config.yaml
+.env.example
+config.example.yaml
+
+# utils/ not part of image
+cli.py
+docker-compose.yaml
+Dockerfile
+
+# Docs
+*.md

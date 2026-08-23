@@ -1,0 +1,10 @@
+log_level: INFO
+domain_whitelist: []
+auth: []
+request_parameters:
+  dns_record_id: ""
+  zone_id: ""
+  ttl: 3600
+  type: A
+  proxied: false
+  private_routing: false

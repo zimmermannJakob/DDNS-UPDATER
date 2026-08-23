@@ -1,0 +1,21 @@
+[project]
+name = "ddns-updater"
+version = "0.1.0"
+description = "A simple FastAPI webserver that updates cloudflare DNS entries on request."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "argon2-cffi>=25.1.0",
+    "cloudflare>=5.6.0",
+    "fastapi[standard]>=0.141.1",
+    "pydantic>=2.13.4",
+    "python-dotenv>=1.2.2",
+    "pyyaml>=6.0.3",
+    "typer>=0.27.1",
+]
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.6.2",
+    "ruff>=0.16.4",
+]

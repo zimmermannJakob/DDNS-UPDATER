@@ -12,7 +12,7 @@ from pydantic_extra_types.domain import DomainStr
 
 from model import ConfigFile
 
-config_file = "./config.yaml" if Path("./config.yaml").exists else "/app/config.yaml"
+config_file = "./config.yaml" if Path("./config.yaml").exists() else "/app/config.yaml"
 
 with open(config_file, "r") as file:
     config = ConfigFile(**yaml.safe_load(file.read()))

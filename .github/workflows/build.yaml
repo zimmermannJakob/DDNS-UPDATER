@@ -37,12 +37,16 @@ jobs:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           apk add --no-cache git >/dev/null
-          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')
-          git -c http.extraHeader="Authorization: Basic $auth" clone --quiet \
-            "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" src
-          git -C src -c http.extraHeader="Authorization: Basic $auth" fetch --quiet --depth 1 \
-            origin "$GITHUB_SHA"
-          git -C src checkout --quiet --detach "$GITHUB_SHA"
+          git init --quiet src
+          cd src
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          if [ -n "$TOKEN" ]; then
+            auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')
+            git config http.extraHeader "Authorization: Basic $auth"
+          fi
+          git fetch --quiet --depth 1 origin "$GITHUB_SHA"
+          git config --unset-all http.extraHeader || true
+          git checkout --quiet --detach FETCH_HEAD
 
       - name: Image name
         run: |

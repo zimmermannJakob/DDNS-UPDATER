@@ -87,6 +87,18 @@ To stop the server:
 docker compose down
 ```
 
+#### Prebuilt container image
+
+Every push to `main` builds the image and pushes it as `latest` and as the commit SHA
+(`.github/workflows/build.yaml`). Pull requests only build it.
+
+- GitHub: `ghcr.io/zimmermannjakob/ddns-updater`
+- A Forgejo mirror runs the same workflow, because Forgejo reads `.github/workflows`
+  when a repository has no `.forgejo/workflows`. The image goes to the instance's registry
+  as `<forgejo host>/<owner>/ddns-updater`. This needs a repository secret
+  `REGISTRY_TOKEN`: a Forgejo access token with the `write:package` scope. The runner
+  must provide a Docker socket to its job containers, and offer the `ubuntu-latest` label.
+
 #### Run the app directly
 
 1. Start the server
